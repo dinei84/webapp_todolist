@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List - Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Container principal -->
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <h1 class="header__title">
+                <span class="header__icon">✓</span>
+                To-Do List
+            </h1>
+            <p class="header__subtitle">Organize suas tarefas de forma simples e eficiente</p>
+        </header>
+
+        <!-- Formulário para adicionar nova tarefa -->
+        <section class="add-task">
+            <form class="add-task__form" id="addTaskForm">
+                <div class="add-task__input-group">
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        class="add-task__input" 
+                        placeholder="Digite o título da tarefa..."
+                        required
+                        maxlength="100"
+                    >
+                    <textarea 
+                        id="taskDescription" 
+                        class="add-task__textarea" 
+                        placeholder="Descrição (opcional)..."
+                        maxlength="500"
+                        rows="3"
+                    ></textarea>
+                </div>
+                <button type="submit" class="add-task__button">
+                    <span class="add-task__button-icon">+</span>
+                    Adicionar Tarefa
+                </button>
+            </form>
+        </section>
+
+        <!-- Filtros e estatísticas -->
+        <section class="filters">
+            <div class="filters__stats">
+                <span class="filters__stat">
+                    Total: <strong id="totalTasks">0</strong>
+                </span>
+                <span class="filters__stat">
+                    Pendentes: <strong id="pendingTasks">0</strong>
+                </span>
+                <span class="filters__stat">
+                    Concluídas: <strong id="completedTasks">0</strong>
+                </span>
+            </div>
+            <div class="filters__buttons">
+                <button class="filters__button filters__button--active" data-filter="all">
+                    Todas
+                </button>
+                <button class="filters__button" data-filter="pending">
+                    Pendentes
+                </button>
+                <button class="filters__button" data-filter="completed">
+                    Concluídas
+                </button>
+            </div>
+        </section>
+
+        <!-- Lista de tarefas -->
+        <section class="tasks">
+            <div class="tasks__header">
+                <h2 class="tasks__title">Suas Tarefas</h2>
+                <button class="tasks__clear-completed" id="clearCompleted" style="display: none;">
+                    Limpar Concluídas
+                </button>
+            </div>
+            
+            <!-- Lista vazia -->
+            <div class="tasks__empty" id="emptyState">
+                <div class="tasks__empty-icon">📝</div>
+                <h3 class="tasks__empty-title">Nenhuma tarefa encontrada</h3>
+                <p class="tasks__empty-text">Adicione sua primeira tarefa usando o formulário acima</p>
+            </div>
+
+            <!-- Container das tarefas -->
+            <div class="tasks__list" id="tasksList">
+                <!-- As tarefas serão inseridas aqui dinamicamente -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para edição de tarefa -->
+    <div class="modal" id="editModal">
+        <div class="modal__overlay" id="modalOverlay"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3 class="modal__title">Editar Tarefa</h3>
+                <button class="modal__close" id="modalClose">&times;</button>
+            </div>
+            <form class="modal__form" id="editTaskForm">
+                <div class="modal__input-group">
+                    <label for="editTaskTitle" class="modal__label">Título</label>
+                    <input 
+                        type="text" 
+                        id="editTaskTitle" 
+                        class="modal__input" 
+                        required
+                        maxlength="100"
+                    >
+                </div>
+                <div class="modal__input-group">
+                    <label for="editTaskDescription" class="modal__label">Descrição</label>
+                    <textarea 
+                        id="editTaskDescription" 
+                        class="modal__textarea" 
+                        maxlength="500"
+                        rows="4"
+                    ></textarea>
+                </div>
+                <div class="modal__actions">
+                    <button type="button" class="modal__button modal__button--secondary" id="cancelEdit">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="modal__button modal__button--primary">
+                        Salvar Alterações
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div class="loading" id="loading">
+        <div class="loading__spinner"></div>
+        <p class="loading__text">Carregando...</p>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Notificações serão inseridas aqui -->
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+
